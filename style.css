@@ -5,16 +5,19 @@
 }
 body{
     font-family: Arial, Helvetica, sans-serif;
-    background: #f2f2f2;
+    background: white;
 }
-aside{
+header{
     background: black;
     color: white;
     padding: 20px;
-    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
     font-size: large;
     font-weight: bold;
 }
+
 .products-container {
     padding: 20px;
     display: flex;
@@ -42,6 +45,15 @@ aside{
     margin-bottom: 10px;
     display: block; 
     font-style: normal;
+    animation: shake 2s infinite;
+}
+@keyframes shake{
+    0%,100%{
+        transform: translateY(0)
+    }
+    50%{
+        transform: translateY(5px)
+    }
 }
 
 .card h3 {
@@ -69,7 +81,8 @@ button {
 button:hover{
     background-color: lightblue;
     color: blue;
-    transition: all s ease;
+    transform: scale(1.2);
+    transition: all 2s ease;
 }
 .badge {
     position: absolute;
@@ -80,10 +93,22 @@ button:hover{
     padding: 5px 10px;
     border-radius: 8px;
     font-size: 12px;
+    animation: pulse 2s infinite 0.3s;
+}
+@keyframes pulse{
+    0%{
+        transform: scale(1);
+    }
+    50%{
+        transform: scale(1.2);
+    }
+    100%{
+        transform: scale(1);
+    }
 }
 .compare-table {
     background: white;
-    width: 90%;
+    width: 1020px;
     margin: 30px auto;
     padding: 20px;
     border-radius: 12px;
@@ -114,7 +139,7 @@ tbody td {
 }
 
 tbody tr:nth-child(even) td {
-    background: #f0f0f0;
+    background: gainsboro;
 }
 
 footer {
@@ -123,4 +148,7 @@ footer {
     padding: 15px;
     background: #333;
     color: white;
+    position: fixed;
+    width: 100%;
+    bottom: 0;
 }
